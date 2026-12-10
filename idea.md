@@ -1,0 +1,6 @@
+Problem: A solo home daycare provider in Indiana spends Sunday evening rebuilding her parent handbook from an old Word file, hunting for the current state renewal form, and handwriting daily reports, then discovers her allergy note wording has drifted between text messages and the handbook.
+Who: Licensed and license-seeking family child care home owners who work alone or with one helper and have no director or office staff.
+Today: They copy old documents, text themselves renewal reminders, search dense state PDFs late at night, and retype the same updates into paper logs, Facebook posts, and emails; the unpaid admin load eats evenings, a missed renewal can threaten the business, and inconsistent allergy communication damages trust and safety.
+Alternatives: State licensing handbooks and Child Care Aware family child care checklists are accurate but dense and not organized around AI drafting workflows; generic childcare business books and ChatGPT prompt lists are broad, rarely privacy-first, and seldom build in a habit of verifying rules with the provider's own licensing agency.
+Why this wins: It pairs plain-English AI drafting workflows with privacy guardrails, a state-verification habit, printable handbook and activity templates, and a tested static site, all aimed only at the solo home daycare owner instead of the whole childcare industry.
+VERDICT: BUILD
