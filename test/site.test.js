@@ -14,11 +14,14 @@ const expectedTemplates = [
   "activity-planner-template.md",
   "allergy-aware-communication-template.md",
   "daily-report-template.md",
+  "handbook-update-notice.md",
   "inspection-prep-checklist.md",
   "licensing-renewal-checklist.md",
   "marketing-calendar-template.md",
+  "monthly-activity-planner.md",
   "newsletter-template.md",
   "parent-handbook-template.md",
+  "privacy-quick-reference.md",
 ];
 
 function read(filePath) {
@@ -73,6 +76,51 @@ test("README includes usage commands and required credit", () => {
   assert.match(readme, /python3 -m http\.server 8000 --directory site/);
   assert.match(readme, /Asdale Dynamics, LLC/);
   assert.match(readme, /\[LICENSE\]\(LICENSE\)/);
+  assert.match(readme, /^## Start here by situation$/m);
+  assert.match(readme, /^## Testing and verification$/m);
+  assert.match(readme, /education only/i);
+  assert.match(readme, /never medical advice/i);
+});
+
+test("README links every guide and every printable template", () => {
+  const readme = read(path.join(root, "README.md"));
+  for (const doc of listMarkdown(docsDir)) {
+    assert.ok(readme.includes(`docs/${doc}`), `README is missing docs/${doc}`);
+  }
+  for (const template of expectedTemplates) {
+    assert.ok(
+      readme.includes(`templates/${template}`),
+      `README is missing templates/${template}`,
+    );
+  }
+});
+
+test("the project stays dependency-free for offline builds", () => {
+  const pkg = JSON.parse(read(path.join(root, "package.json")));
+  assert.deepEqual(pkg.dependencies ?? {}, {});
+  assert.deepEqual(pkg.devDependencies ?? {}, {});
+  assert.match(pkg.scripts.test, /node --test/);
+  assert.match(pkg.scripts.build, /node scripts\/build\.js/);
+});
+
+test("the guides cover the promised beginner topics", () => {
+  const corpus = listMarkdown(docsDir)
+    .map((name) => read(path.join(docsDir, name)))
+    .join("\n")
+    .toLowerCase();
+  for (const topic of [
+    "privacy",
+    "licensing agency",
+    "medical advice",
+    "allergy",
+    "daily report",
+    "newsletter",
+    "marketing",
+    "activity",
+    "parent handbook",
+  ]) {
+    assert.ok(corpus.includes(topic), `guides do not cover: ${topic}`);
+  }
 });
 
 test("LICENSE is MIT with the exact copyright line", () => {
@@ -93,7 +141,7 @@ test("there are at least three substantial guides of 3000+ words each", () => {
   }
 });
 
-test("all eight printable templates exist and are substantive", () => {
+test("all expected printable templates exist and are substantive", () => {
   for (const template of expectedTemplates) {
     const filePath = path.join(templatesDir, template);
     assert.ok(fs.existsSync(filePath), `missing template: ${template}`);
@@ -177,9 +225,24 @@ test("the static site includes every expected page and the stylesheet", () => {
   }
 });
 
+test("the home page links to every guide and template", () => {
+  const home = read(path.join(siteDir, "index.html"));
+  for (const doc of listMarkdown(docsDir)) {
+    const slug = doc.replace(/\.md$/, ".html");
+    assert.ok(home.includes(`docs/${slug}`), `home page is missing ${slug}`);
+  }
+  for (const template of expectedTemplates) {
+    const slug = template.replace(/\.md$/, ".html");
+    assert.ok(
+      home.includes(`templates/${slug}`),
+      `home page is missing ${slug}`,
+    );
+  }
+});
+
 test("every internal generated HTML link resolves", () => {
   const htmlFiles = listFiles(siteDir, ".html");
-  assert.ok(htmlFiles.length >= 15, "expected a full static site");
+  assert.ok(htmlFiles.length >= 18, "expected a full static site");
   const hrefPattern = /href="([^"]+)"/g;
   for (const file of htmlFiles) {
     const html = read(file);

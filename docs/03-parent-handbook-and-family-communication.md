@@ -247,7 +247,7 @@ Keep a simple acknowledgment log:
 > Method: [signature, email reply, app confirmation]
 > Notes: [any question or requested change]
 
-This log helps you remember who received which version. It also helps during a licensing review. Store it with your confidential records.
+This log helps you remember who received which version. It also helps during a licensing review. Store it with your confidential records. The [handbook update notice](../templates/handbook-update-notice.md) gives you a ready-to-adapt cover note, change summary, acknowledgment, and delivery log for the next policy update.
 
 ## Accessibility and translation
 

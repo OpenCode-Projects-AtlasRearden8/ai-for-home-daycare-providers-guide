@@ -132,7 +132,7 @@ Gather your current license, handbook, renewal notices, training certificates, i
 
 ### Day 2: Set your privacy rule
 
-Write your one-page AI privacy rule. Decide which tools you will use for drafting and which you will not. Delete any old AI chats that contain child data. Turn off training in your account settings if possible. Put the rule near your computer.
+Write your one-page AI privacy rule using the [privacy quick reference](../templates/privacy-quick-reference.md) as a starting point. Decide which tools you will use for drafting and which you will not. Delete any old AI chats that contain child data. Turn off training in your account settings if possible. Put the rule near your computer.
 
 ### Day 3: Build the renewal calendar
 

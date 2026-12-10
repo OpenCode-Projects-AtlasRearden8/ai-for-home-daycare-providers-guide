@@ -32,7 +32,7 @@ Pick one time each week, ideally when the children are not present. Set a timer 
 4. **Outdoor plan.** Even a short walk or backyard time counts. Have a rainy-day backup.
 5. **Supplies and safety notes.** What you need, what to check, and which child needs a modified material.
 
-That is enough. You do not need a theme for every day. You do not need to document every minute. A simple plan reduces the "what do we do now?" feeling and helps you notice what the children actually enjoy.
+That is enough. You do not need a theme for every day. You do not need to document every minute. A simple plan reduces the "what do we do now?" feeling and helps you notice what the children actually enjoy. For a bigger-picture view, use the [monthly activity planner](../templates/monthly-activity-planner.md) to map themes, supplies, budget, and special dates once a month.
 
 ### A sample week for a mixed-age home
 

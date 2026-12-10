@@ -41,6 +41,12 @@ const templates = [
       "A complete handbook outline with realistic example language, version history, and a publishing checklist.",
   },
   {
+    file: "handbook-update-notice.md",
+    title: "Handbook Update Notice",
+    summary:
+      "A plain-English policy change notice, family acknowledgment, delivery log, and version history.",
+  },
+  {
     file: "licensing-renewal-checklist.md",
     title: "Licensing Renewal Checklist",
     summary:
@@ -51,6 +57,12 @@ const templates = [
     title: "Activity Planner Template",
     summary:
       "A weekly mixed-age plan with supply lists, allergy and safety checks, daily notes, and adult reflection.",
+  },
+  {
+    file: "monthly-activity-planner.md",
+    title: "Monthly Activity Planner",
+    summary:
+      "A month-at-a-glance plan with weekly rhythms, an idea bank, supplies, budget, and safety checks.",
   },
   {
     file: "allergy-aware-communication-template.md",
@@ -81,6 +93,12 @@ const templates = [
     title: "Marketing Calendar Template",
     summary:
       "A realistic monthly plan, inquiry tracker, tour checklist, and privacy-safe content ideas.",
+  },
+  {
+    file: "privacy-quick-reference.md",
+    title: "Privacy Quick Reference",
+    summary:
+      "A printable one-page AI privacy rule, record storage table, mistake checklist, and helper sign-off.",
   },
 ];
 
@@ -530,6 +548,9 @@ function writePage(filePath, html) {
 
 function build() {
   ensureDir(siteDir);
+  fs.rmSync(path.join(siteDir, "docs"), { recursive: true, force: true });
+  fs.rmSync(path.join(siteDir, "templates"), { recursive: true, force: true });
+  fs.rmSync(path.join(siteDir, "index.html"), { force: true });
   ensureDir(path.join(siteDir, "docs"));
   ensureDir(path.join(siteDir, "templates"));
 
